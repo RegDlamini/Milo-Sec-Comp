@@ -1,0 +1,20 @@
+MILO SECURITY SERVICES — OWNER PUBLICATION CHECKLIST
+
+Please confirm these business facts before promoting the website or relying on it for new customer enquiries:
+
+[ ] The sales telephone 011 496 1119 is correct, active and answered under the Milo Security Services name.
+[ ] The email info@milosecurity.co.za is active, monitored and receives external enquiries; send a test from an unrelated email account.
+[ ] The temporary WhatsApp number +27 67 748 6997 is controlled by Milo and approved for customer enquiries. If not, replace it before launch.
+[ ] The office address is correct: 35 Koster Street, Booysens, 2091, Johannesburg. Confirm whether visits are by appointment.
+[ ] Confirm that all nine services shown are currently offered. Confirm any conditions or limits before advertising them.
+[ ] Confirm service areas by service. The website does not promise coverage in every Johannesburg suburb.
+[ ] Confirm the wording about staff training against current company practice.
+[ ] If displaying a PSiRA business number or status, obtain the current number and verify the legal entity and status with PSiRA first.
+[ ] If displaying a B-BBEE level, obtain current evidence that applies to the contracting legal entity. The new site does not currently claim Level 1.
+[ ] Confirm the company name and registration number against a current CIPC record before adding the registration number to the public site.
+[ ] Review the privacy notice against actual mailbox / WhatsApp access, sharing, retention and deletion practices.
+[ ] Confirm that the logo file is the approved current high-resolution brand asset.
+[ ] Replace the temporary WhatsApp number if it changes. The link is in index.html in two places.
+[ ] Test the enquiry process end-to-end on Android, iPhone and desktop. The visitor must press Send in their own email app; the website does not send email itself.
+
+Do not publish client names, testimonials, staff personal numbers or case studies unless the business has permission to do so.
