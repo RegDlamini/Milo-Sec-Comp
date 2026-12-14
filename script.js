@@ -2,16 +2,40 @@
 
 const menuButton = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav");
+
+function closeMenu() {
+  nav.classList.remove("open");
+  menuButton.setAttribute("aria-expanded", "false");
+  menuButton.setAttribute("aria-label", "Open navigation");
+}
+
 menuButton.addEventListener("click", () => {
   const open = nav.classList.toggle("open");
   menuButton.setAttribute("aria-expanded", String(open));
   menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
 });
-nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-  nav.classList.remove("open");
-  menuButton.setAttribute("aria-expanded", "false");
-  menuButton.setAttribute("aria-label", "Open navigation");
-}));
+
+// Close after a visitor chooses a destination in the mobile menu.
+nav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+
+// Close when a tap/click happens outside both the menu and its toggle.
+document.addEventListener("pointerdown", event => {
+  if (!nav.classList.contains("open")) return;
+  if (!nav.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
+});
+
+// A deliberate scroll means the visitor has moved on from the open menu.
+window.addEventListener("scroll", () => {
+  if (nav.classList.contains("open")) closeMenu();
+}, { passive: true });
+
+// Support keyboard users too.
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && nav.classList.contains("open")) {
+    closeMenu();
+    menuButton.focus();
+  }
+});
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
