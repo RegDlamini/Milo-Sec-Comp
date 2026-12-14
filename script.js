@@ -1,70 +1,76 @@
 
-const menuButton = document.querySelector(".menu-toggle");
-const nav = document.querySelector("#primary-nav");
+document.addEventListener("DOMContentLoaded", () => {
+  const menuToggle = document.querySelector(
+    ".menu-toggle, #menu-toggle, [aria-controls='primary-navigation']"
+  );
 
-function closeMenu() {
-  nav.classList.remove("open");
-  menuButton.setAttribute("aria-expanded", "false");
-  menuButton.setAttribute("aria-label", "Open navigation");
-}
+  const navigation = document.querySelector(
+    ".nav-links, #primary-navigation, .navigation"
+  );
 
-function openMenu() {
-  nav.classList.add("open");
-  menuButton.setAttribute("aria-expanded", "true");
-  menuButton.setAttribute("aria-label", "Close navigation");
-}
-
-menuButton.addEventListener("click", (event) => {
-  event.stopPropagation();
-
-  if (nav.classList.contains("open")) {
-    closeMenu();
-  } else {
-    openMenu();
+  if (!menuToggle || !navigation) {
+    console.error("Menu button or navigation element not found.");
+    return;
   }
-});
 
-// Close when a link is selected
-nav.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", closeMenu);
-});
-
-// Close when tapping outside
-document.addEventListener("click", (event) => {
-  if (
-    nav.classList.contains("open") &&
-    !nav.contains(event.target) &&
-    !menuButton.contains(event.target)
-  ) {
-    closeMenu();
+  function openMenu() {
+    navigation.classList.add("open");
+    menuToggle.classList.add("active");
+    menuToggle.setAttribute("aria-expanded", "true");
   }
-});
 
-// Close when touching outside
-document.addEventListener("touchstart", (event) => {
-  if (
-    nav.classList.contains("open") &&
-    !nav.contains(event.target) &&
-    !menuButton.contains(event.target)
-  ) {
-    closeMenu();
+  function closeMenu() {
+    navigation.classList.remove("open");
+    menuToggle.classList.remove("active");
+    menuToggle.setAttribute("aria-expanded", "false");
   }
-}, { passive: true });
 
-// Close when scrolling
-window.addEventListener("scroll", () => {
-  if (nav.classList.contains("open")) {
-    closeMenu();
+  function toggleMenu() {
+    if (navigation.classList.contains("open")) {
+      closeMenu();
+    } else {
+      openMenu();
+    }
   }
-}, { passive: true });
 
-// Close with Escape
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    closeMenu();
-  }
-});
+  menuToggle.addEventListener("click", (event) => {
+    event.stopPropagation();
+    toggleMenu();
+  });
 
+  // Close when a navigation link is selected
+  navigation.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+
+  // Close when clicking or tapping outside the menu
+  document.addEventListener("pointerdown", (event) => {
+    if (
+      navigation.classList.contains("open") &&
+      !navigation.contains(event.target) &&
+      !menuToggle.contains(event.target)
+    ) {
+      closeMenu();
+    }
+  });
+
+  // Close when scrolling
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (navigation.classList.contains("open")) {
+        closeMenu();
+      }
+    },
+    { passive: true }
+  );
+
+  // Close when pressing Escape
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeMenu();
+    }
+  });
 
   // Reset menu when switching to desktop layout
   window.addEventListener("resize", () => {
